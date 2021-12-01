@@ -8,7 +8,7 @@
   <li><a href="https://google.com">Viewing messages from GNSS module</a></li>
 </ul></details>
 <details><summary>Manual Configuration Settings</summary><ul>
-  <li><a href="https://google.com">Committing Configuration Settings (UBX - CFG - CFG)</a></li>
+  <li><a href="https://google.com">Saving Configuration Settings (UBX - CFG - CFG)</a></li>
   <li><a href="https://google.com">Configuring GNSS Messages (UBX - CFG - MSG)</a></li>
   <li><a href="https://google.com">Configuring NMEA Protocol (UBX - CFG - NMEA)</a></li>
   <li><a href="https://google.com">Configuring Ports (UBX - CFG - PRT)</a></li>
