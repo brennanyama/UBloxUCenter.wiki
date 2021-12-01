@@ -4,8 +4,7 @@
 
 <details><summary>Basic Operation</summary><ul>
   <li><a href="https://google.com">u-center Installation</a></li>
-  <li><a href="https://google.com">Updating GNSS Firmware</a></li>
-  <li><a href="https://google.com">Viewing messages from GNSS module</a></li>
+  <li><a href="https://google.com">Connecting to and Receiving Messages from GNSS Module</a></li>
 </ul></details>
 <details><summary>Manual Configuration Settings</summary><ul>
   <li><a href="https://google.com">Saving Configuration Settings (UBX - CFG - CFG)</a></li>
