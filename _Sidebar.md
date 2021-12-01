@@ -13,5 +13,5 @@
   <li><a href="https://google.com">Configuring Ports (UBX - CFG - PRT)</a></li>
   <li><a href="https://google.com">Configuring Rates (UBX - CFG - RATE)</a></li>
   <li><a href="https://google.com">Configuring TMODE3 for RTK (UBX - CFG - TMODE)</a></li>
-  <li><a href="https://google.com">Configuring USB Serial Number (UBX - CFG - VALSET)</a></li>
+  <li><a href="https://github.com/brennanyama/UBloxUCenter/wiki/Configuring-USB-Serial-Number">Configuring USB Serial Number (UBX - CFG - VALSET)</a></li>
 </ul></details>
