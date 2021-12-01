@@ -1,0 +1,9 @@
+# Configuring USB Serial Number
+
+It is often desirable to connect multiple uBlox GNSS modules to a single computer over USB (enumerating as multiple serial UART devices). When connecting multiple GNSS modules to a computer, the computer must be able to distinguish which serial UART device belongs to which physical GNSS module, e.g. if I have a GNSS module on the left and right sides of my vehicle, I want to know which data streams are coming from which physical GNSS modules. This is not handled automatically, since most operating systems assign a COM port (COM0, COM1, COM2, etc.) to each serial device in the order they are connected to the computer (a user-friendly process, but not an automation-friendly process). A solution to this problem is to assign a persistent symbolic name that is tied to the _serial number_ of the serial UART device that is known apriori (note: I just used the word "serial" in two different contexts; "serial number" refers to a manufactuer serial number, and "serial UART" refers to the serial communication method). [This process is described in detail in this walkthrough.](https://github.com/brennanyama/RobotOperatingSystem/wiki/Assigning-persistent-symbolic-names-for-USB-serial-devices-in-Linux/)
+
+The process of assigning persistent symbolic names only works if the serial UART device actually has a serial number to begin with. Interestingly, uBlox GNSS modules _do not_ have assigned serial numbers from the factory; however, it is possible for us to assign serial numbers manually using the u-center software. This walkthrough describes this process.
+
+# 1. Determine whether or not your GNSS module already has an assigned serial number
+
+As already discussed, 
