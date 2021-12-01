@@ -6,4 +6,8 @@ The process of assigning persistent symbolic names only works if the serial UART
 
 # 1. Determine whether or not your GNSS module already has an assigned serial number
 
-As already discussed, 
+As already discussed, uBlox modules from the factory (or from a fresh factory firmware update) do not have an assigned serial number, so it is unlikely that your GNSS module already has a set serial number, but it is good practice to check first. We assume you already have u-center installed and are connected to the GNSS module.
+
+First open configuration view (View > Configuration View OR Ctrl+F9). Then click on "USB (Universal Serial Bus)". You should be presented with this screen: 
+
+
