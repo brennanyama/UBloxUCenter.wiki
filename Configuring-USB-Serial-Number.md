@@ -8,7 +8,7 @@ The process of assigning persistent symbolic names only works if the serial UART
 
 As already discussed, uBlox modules from the factory (or from a fresh factory firmware update) do not have an assigned serial number, so it is unlikely that your GNSS module already has a set serial number, but it is good practice to check first. We assume you already have u-center installed and are connected to the GNSS module.
 
-## 1.1. View GNSS serial number using "UBX-CFG-USB"
+## 1.1. View GNSS serial number using `UBX-CFG-USB`
 
 First open Configuration View (View > Configuration View OR Ctrl+F9), then click on "USB (Universal Serial Bus)".
 <details><summary>You should be presented with this screen. </summary><ul>
@@ -16,7 +16,7 @@ First open Configuration View (View > Configuration View OR Ctrl+F9), then click
 </ul></details>
 Note how the `Serial Number` field is blank. Also note how you cannot edit the `Serial Number` field on this screen.
 
-## 1.2. Get GNSS serial number using "UBX-CFG-VALGET"
+## 1.2. Get GNSS serial number using `UBX-CFG-VALGET`
 
 Alternatively, you can also extract the serial number using `VALGET`. Open Configuration View (View > Configuration View OR Ctrl+F9), then click on "VALGET (Get Configuration Item Values)". Under the "Group" dropdown select "CFG-USB", and under the "Key Name" dropdown select "CFG-USB-SERIAL_NO_STR0" (the "Key ID" and "Type" fields should autofill). Finally click "Add to List". Then go back to the "Key Name" dropdown and select "CFG-USB-SERIAL_NO_STR1", "CFG-USB-SERIAL_NO_STR2", and "CFG-USB-SERIAL_NO_STR3", remembering to click "Add to List" after each selection. You should now have four different Key Names listed under "Configuration item values to get...". Next under the "Get from layer" dropdown, select "Flash". Finally click the "Send" button at the bottom left of your Configuration View window to send the get command. 
 <details><summary>You should be presented with this screen.</summary><ul>
@@ -24,5 +24,9 @@ Alternatively, you can also extract the serial number using `VALGET`. Open Confi
 </ul></details>
 If your GNSS module does not have an assigned serial number, the "Value" of all of these fields should remain blank ("-") as pictured.
 
-# 2. Changing the GNSS serial number
+# 2. Changing the GNSS serial number using `UBX-CFG-VALSET`
+
+In section 1.2., we retrieved the serial number using `UBX-CFG-VALGET`; similarly, we can _set_ a different serial number using `UBX-CFG-VALSET`. First, decide on your serial number; it can be a maximum of 32 ASCII characters. We recommend a simple short name like `b01` (for base station 01), or `r05` (for rover 05), etc. First, convert your ASCII string to a hexidemial representation, e.g. `b01` in ASCII converts to a hex value of 0x623031.
+
+Open Configuration View (View > Configuration View OR Ctrl+F9), then click on "VALSET (Set Configuration Item Values)". Under the "Group" dropdown select "CFG-USB", and under the "Key Name" dropdown select "CFG-USB-SERIAL_NO_STR0" (the "Key ID" and "Type" fields should autofill). Finally click "Add to List". Then go back to the "Key Name" dropdown and select "CFG-USB-SERIAL_NO_STR1", "CFG-USB-SERIAL_NO_STR2", and "CFG-USB-SERIAL_NO_STR3", remembering to click "Add to List" after each selection. You should now have four different Key Names listed under "Configuration item values to get...". Next under the "Get from layer" dropdown, select "Flash". Finally click the "Send" button at the bottom left of your Configuration View window to send the get command. 
 
