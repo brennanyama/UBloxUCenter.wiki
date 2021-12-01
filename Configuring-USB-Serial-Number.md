@@ -14,7 +14,7 @@ As already discussed, uBlox modules from the factory (or from a fresh factory fi
 Note how the `Serial Number` field is blank. Also note how you cannot edit the `Serial Number` field on this screen. 
 
 <details><summary>You can also extract the serial number using `VALGET`. Open Configuration View (View > Configuration View OR Ctrl+F9), then click on "VALGET (Get Configuration Item Values)". Under the "Group" dropdown select "CFG-USB", and under the "Key Name" dropdown select "CFG-USB-SERIAL_NO_STR0" (the "Key ID" and "Type" fields should autofill). Finally click "Add to List". Then go back to the "Key Name" dropdown and select "CFG-USB-SERIAL_NO_STR1", "CFG-USB-SERIAL_NO_STR2", and "CFG-USB-SERIAL_NO_STR3", remembering to click "Add to List" after each selection. You should now have four different Key Names listed under "Configuration item values to get...". Next under the "Get from layer" dropdown, select "Flash". Finally click the "Send" button at the bottom left of your Configuration View window to send the get command. You should be presented with this screen. </summary><ul>
-<img src="https://github.com/brennanyama/UBloxUCenter/blob/main/Documentation/Images/20211201_uCenterUbxCfgUsbSerialNumber.png" width="600" class="centerImage">
+<img src="https://github.com/brennanyama/UBloxUCenter/blob/main/Documentation/Images/20211201_uCenterUbxCfgValgetCfgUsbSerialNoStr0.png" width="600" class="centerImage">
 </ul></details>
 If your GNSS module does not have an assigned serial number, the "Value" of all of these fields should remain blank ("-") as pictured.
 
