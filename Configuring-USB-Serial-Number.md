@@ -11,5 +11,11 @@ As already discussed, uBlox modules from the factory (or from a fresh factory fi
 <details><summary>First open configuration view (View > Configuration View OR Ctrl+F9), then click on "USB (Universal Serial Bus)". You should be presented with this screen. </summary><ul>
 <img src="https://github.com/brennanyama/UBloxUCenter/blob/main/Documentation/Images/20211201_uCenterUbxCfgUsbSerialNumber.png" width="600" class="centerImage">
 </ul></details>
-Note how the `Serial Number` field is blank.
+Note how the `Serial Number` field is blank. Also note how you cannot edit the `Serial Number` field on this screen. 
+
+<details><summary>You can also extract the serial number using `VALGET`. Open configuration view (View > Configuration View OR Ctrl+F9), then click on "VALGET (Get Configuration Item Values)". Under the "Group" dropdown select "CFG-USB", and under the "Key Name" dropdown select "CFG-USB-SERIAL_NO_STR0" (the "Key ID" and "Type" fields should autofill). You should be presented with this screen. </summary><ul>
+<img src="https://github.com/brennanyama/UBloxUCenter/blob/main/Documentation/Images/20211201_uCenterUbxCfgUsbSerialNumber.png" width="600" class="centerImage">
+</ul></details>
+Note how the `Serial Number` field is blank. Also note how you cannot edit the `Serial Number` field on this screen. 
+
 
