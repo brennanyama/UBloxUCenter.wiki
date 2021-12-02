@@ -6,29 +6,42 @@ The process of assigning persistent symbolic names only works if the serial UART
 
 # 1. Determine whether or not your GNSS module already has an assigned serial number
 
-As already discussed, uBlox modules from the factory (or from a fresh factory firmware update) do not have an assigned serial number, so it is unlikely that your GNSS module already has a set serial number, but it is good practice to check first. We assume you already have u-center installed and are connected to the GNSS module.
+* As already discussed, uBlox modules from the factory (or from a fresh factory firmware update) do not have an assigned serial number, so it is unlikely that your GNSS module already has a set serial number, but it is good practice to check first.
+* We assume you already have u-center installed and are connected to the GNSS module.
 
 ## 1.1. View GNSS serial number using `UBX-CFG-USB`
 
-First open Configuration View (View > Configuration View OR Ctrl+F9), then click on "USB (Universal Serial Bus)".
+* First open Configuration View (View > Configuration View OR Ctrl+F9), then click on "USB (Universal Serial Bus)".
+
 <details><summary>You should be presented with this screen. </summary><ul>
 <img src="https://github.com/brennanyama/UBloxUCenter/blob/main/Documentation/Images/20211201_uCenterUbxCfgUsbSerialNumber.png" width="600" class="centerImage">
 </ul></details>
-Note how the `Serial Number` field is blank. Also note how you cannot edit the `Serial Number` field on this screen.
+
+* Note how the `Serial Number` field is blank. Also note how you cannot edit the `Serial Number` field on this screen.
 
 ## 1.2. Get GNSS serial number using `UBX-CFG-VALGET`
 
-Alternatively, you can also extract the serial number using `VALGET`. Open Configuration View (View > Configuration View OR Ctrl+F9), then click on "VALGET (Get Configuration Item Values)". Under the "Group" dropdown select "CFG-USB", and under the "Key Name" dropdown select "CFG-USB-SERIAL_NO_STR0" (the "Key ID" and "Type" fields should autofill). Finally click "Add to List". Then go back to the "Key Name" dropdown and select "CFG-USB-SERIAL_NO_STR1", "CFG-USB-SERIAL_NO_STR2", and "CFG-USB-SERIAL_NO_STR3", remembering to click "Add to List" after each selection. You should now have four different Key Names listed under "Configuration item values to get...". Next under the "Get from layer" dropdown, select "Flash". Finally click the "Send" button at the bottom left of your Configuration View window to send the get command. 
+* Alternatively, you can also extract the serial number using `VALGET`. Open Configuration View (View > Configuration View OR Ctrl+F9), then click on "VALGET (Get Configuration Item Values)".
+* Under the "Group" dropdown select "CFG-USB", and under the "Key Name" dropdown select "CFG-USB-SERIAL_NO_STR0" (the "Key ID" and "Type" fields should autofill). Finally click "Add to List".
+* Then go back to the "Key Name" dropdown and select "CFG-USB-SERIAL_NO_STR1", "CFG-USB-SERIAL_NO_STR2", and "CFG-USB-SERIAL_NO_STR3", remembering to click "Add to List" after each selection. You should now have four different Key Names listed under "Configuration item values to get...".
+* Next under the "Get from layer" dropdown, select "Flash".
+* Finally click the "Send" button at the bottom left of your Configuration View window to send the get command. 
+
 <details><summary>You should be presented with this screen.</summary><ul>
 <img src="https://github.com/brennanyama/UBloxUCenter/blob/main/Documentation/Images/20211201_uCenterUbxCfgValgetCfgUsbSerialNoStr0.png" width="600" class="centerImage">
 </ul></details>
-If your GNSS module does not have an assigned serial number, the "Value" of all of these fields should remain blank ("-") as pictured.
+
+* If your GNSS module does not have an assigned serial number, the "Value" of all of these fields should remain blank ("-") as pictured.
 
 # 2. Changing the GNSS serial number using `UBX-CFG-VALSET`
 
-* In section 1.2., we retrieved the serial number using `UBX-CFG-VALGET`; similarly, we can _set_ a different serial number using `UBX-CFG-VALSET`. First, decide on your serial number; it can be a maximum of 32 ASCII characters. We recommend a simple short name like `b01` (for base station 01), or `r05` (for rover 05), etc. First, convert your ASCII string to a hexidemial representation, e.g. `b01` in ASCII converts to `0x62` `0x30` `0x31` in hex.
+* In section 1.2., we retrieved the serial number using `UBX-CFG-VALGET`; similarly, we can _set_ a different serial number using `UBX-CFG-VALSET`.
+* First, decide on your serial number; it can be a maximum of 32 ASCII characters. We recommend a simple short name like `b01` (for base station 01), or `r05` (for rover 05), etc. First, convert your ASCII string to a hexidemial representation, e.g. `b01` in ASCII converts to `0x62` `0x30` `0x31` in hex.
+* Open Configuration View (View > Configuration View OR Ctrl+F9), then click on "VALSET (Set Configuration Item Values)". Under the "Group" dropdown select "CFG-USB", and under the "Key Name" dropdown select "CFG-USB-SERIAL_NO_STR0" (the "Key ID" and "Type" fields should autofill). Click "Add to List".
+* Click on "CFG-USB-SERIAL_NO_STR0" line on the "Configuration item values to set" list; a new field for "Value" should appear underneath the list. Leave the "Set/clear bits" dropdown as-is and edit the "Value (hex)" field to reflect the desired serial name expressed as hex _in reverse order_, e.g. `b01` should be `313062`.
+* Under the "Set value in layers" field, check "Flash", "BBR", and "RAM". Leave the "Transaction" field as "No Transaction".
+* Finally click the "Send" button at the bottom left of your Configuration View window to send the get command.
 
-* Open Configuration View (View > Configuration View OR Ctrl+F9), then click on "VALSET (Set Configuration Item Values)". Under the "Group" dropdown select "CFG-USB", and under the "Key Name" dropdown select "CFG-USB-SERIAL_NO_STR0" (the "Key ID" and "Type" fields should autofill). Finally click "Add to List". Click on "CFG-USB-SERIAL_NO_STR0" line on the "Configuration item values to set" list; a new field for "Value" should appear underneath the list. Leave the "Set/clear bits" dropdown as-is and edit the "Value (hex)" field to reflect the desired serial name expressed as hex _in reverse order_, e.g. `b01` should be `313062`. Under the "Set value in layers" field, check "Flash", "BBR", and "RAM". Leave the "Transaction" field as "No Transaction".  Finally click the "Send" button at the bottom left of your Configuration View window to send the get command. 
 <details><summary>You should be presented with this screen.</summary><ul>
 <img src="https://github.com/brennanyama/UBloxUCenter/blob/main/Documentation/Images/20211201_uCenterUbxCfgValsetUsbSerialNoStr0.png" width="600" class="centerImage">
 </ul></details>
