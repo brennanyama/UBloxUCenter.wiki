@@ -30,7 +30,7 @@ In section 1.2., we retrieved the serial number using `UBX-CFG-VALGET`; similarl
 
 Open Configuration View (View > Configuration View OR Ctrl+F9), then click on "VALSET (Set Configuration Item Values)". Under the "Group" dropdown select "CFG-USB", and under the "Key Name" dropdown select "CFG-USB-SERIAL_NO_STR0" (the "Key ID" and "Type" fields should autofill). Finally click "Add to List". Click on "CFG-USB-SERIAL_NO_STR0" line on the "Configuration item values to set" list; a new field for "Value" should appear underneath the list. Leave the "Set/clear bits" dropdown as-is and edit the "Value (hex)" field to reflect the desired serial name expressed as hex _in reverse order_, e.g. `b01` should be `313062`. Under the "Set value in layers" field, check "Flash", "BBR", and "RAM". Leave the "Transaction" field as "No Transaction".  Finally click the "Send" button at the bottom left of your Configuration View window to send the get command. 
 <details><summary>You should be presented with this screen.</summary><ul>
-<img src="https://google.com" width="600" class="centerImage">
+<img src="https://github.com/brennanyama/UBloxUCenter/blob/main/Documentation/Images/20211201_uCenterUbxCfgValsetUsbSerialNoStr0.png" width="600" class="centerImage">
 </ul></details>
 If your desired serial number is less than 8 ASCII digits, you only need to set "CFG-USB-SERIAL_NO_STR0", but if is longer than than 8 ASCII digits, then you also want to add "CFG-USB-SERIAL_NO_STR1", "CFG-USB-SERIAL_NO_STR2", and "CFG-USB-SERIAL_NO_STR3" to the "Configuration item values to set" list and edit them as appropriate. 
 
