@@ -34,5 +34,6 @@ Open Configuration View (View > Configuration View OR Ctrl+F9), then click on "V
 </ul></details>
 If your desired serial number is less than 8 ASCII digits, you only need to set "CFG-USB-SERIAL_NO_STR0", but if is longer than than 8 ASCII digits, then you also want to add "CFG-USB-SERIAL_NO_STR1", "CFG-USB-SERIAL_NO_STR2", and "CFG-USB-SERIAL_NO_STR3" to the "Configuration item values to set" list and edit them as appropriate. 
 
+
 You can check that the serial number was sucessfully changed using steps 1.1 or 1.2.
 
