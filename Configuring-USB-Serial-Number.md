@@ -17,7 +17,7 @@ The process of assigning persistent symbolic names only works if the serial UART
 <img src="https://github.com/brennanyama/UBloxUCenter/blob/main/Documentation/Images/20211201_uCenterUbxCfgUsbSerialNumber.png" width="600" class="centerImage">
 </ul></details>
 
-* Note how the `Serial Number` field is blank. Also note how you cannot edit the `Serial Number` field on this screen.
+* Note how the "Serial Number" field is blank. Although it may look like you can edit the Serial Number field on this sceen, you cannot.
 
 ## 1.2. Get GNSS serial number using `UBX-CFG-VALGET`
 
